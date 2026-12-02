@@ -136,14 +136,12 @@ export class HomeUI {
     if (this.plus) this.plus.href = `/${p.slug}/`;
   }
 
-  /** Fill the bottom details row (A completed / B type / C role + description). */
+  /** Fill the bottom details row (A type + description). */
   private buildMeta(p: ClientProject) {
     if (!this.metaList || !this.metaDesc) return;
     this.metaList.textContent = '';
     const rows: [string, string, string][] = [
-      ['A', 'Completed', p.completed],
-      ['B', 'Type', p.type],
-      ['C', 'Role', p.role],
+      ['A', 'Type', p.type],
     ];
     const parts: HTMLElement[] = [];
     for (const [k, label, value] of rows) {

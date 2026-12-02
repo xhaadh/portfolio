@@ -121,7 +121,7 @@ export const config = {
       outD: 0.6,
       outE: 'i3' as EaseName,
       /** Fraction of letters drawn in front of the image (the rest sit behind it). */
-      frontRatio: 0.55,
+      frontRatio: 1,
     },
     /** Wheel delta needed to close preview. */
     closeThreshold: 8,

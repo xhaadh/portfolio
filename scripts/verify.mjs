@@ -99,7 +99,7 @@ async function run(name, viewport, mobile) {
   await page.waitForTimeout(1500);
   await shot('11-after-about');
 
-  await page.goto(`${BASE}/meridian/`);
+  await page.goto(`${BASE}/ealzo/`);
   await waitMode(page, 'project');
   await page.waitForTimeout(2000);
   await shot('12-project-direct');

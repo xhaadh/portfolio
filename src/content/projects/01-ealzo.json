@@ -9,17 +9,17 @@
   "role": "Full-stack development",
   "client": "Ealzo",
   "description": "A healthcare discovery platform where patients search by specialty and location, view clinics on an interactive map, read verified reviews, and book appointments online. Features dedicated Doctor and Hospital admin panels.",
-  "color": "#1F7A52",
+  "color": "#163A60",
   "textColor": "#F6EBD0",
-  "cover": "/images/projects/meridian/cover.webp",
+  "cover": "/images/projects/ealzo/cover.webp",
   "images": [
-    "/images/projects/meridian/cover.webp",
-    "/images/projects/meridian/01.webp",
-    "/images/projects/meridian/02.webp",
-    "/images/projects/meridian/03.webp",
-    "/images/projects/meridian/04.webp",
-    "/images/projects/meridian/05.webp",
-    "/images/projects/meridian/06.webp"
+    "/images/projects/ealzo/cover.webp",
+    "/images/projects/ealzo/01.webp",
+    "/images/projects/ealzo/02.webp",
+    "/images/projects/ealzo/03.webp",
+    "/images/projects/ealzo/04.webp",
+    "/images/projects/ealzo/05.webp",
+    "/images/projects/ealzo/06.webp"
   ],
   "url": "https://ealzo.com"
 }
