@@ -531,7 +531,7 @@ html[data-page="about"] .logo {
 
 .proj__title {
   position: fixed;
-  z-index: 10;
+  z-index: 1;
   left: calc(var(--inset) - 0.04em);
   top: calc(50% - var(--proj-h) / 2 - var(--proj-title-size) * 0.2);
   margin: 0;

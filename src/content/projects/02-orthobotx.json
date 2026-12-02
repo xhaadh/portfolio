@@ -9,16 +9,15 @@
   "role": "Frontend & motion development",
   "client": "OrthoBOT_X",
   "description": "An e-commerce platform where clinics and patients browse and filter prosthetic and orthotic products, manage wishlists and carts, and send inquiries. Features role-based dashboards with custom device ordering, saved drafts, and order tracking.",
-  "color": "#2E4BD9",
+  "color": "#1B1E23",
   "textColor": "#F6EBD0",
-  "cover": "/images/projects/halcyon/cover.webp",
+  "cover": "/images/projects/orthobotx/cover.webp",
   "images": [
-    "/images/projects/halcyon/cover.webp",
-    "/images/projects/halcyon/01.webp",
-    "/images/projects/halcyon/02.webp",
-    "/images/projects/halcyon/03.webp",
-    "/images/projects/halcyon/04.webp",
-    "/images/projects/halcyon/05.webp"
+    "/images/projects/orthobotx/cover.webp",
+    "/images/projects/orthobotx/01.webp",
+    "/images/projects/orthobotx/02.webp",
+    "/images/projects/orthobotx/03.webp",
+    "/images/projects/orthobotx/04.webp"
   ],
   "url": "https://orthobotx.com"
 }
