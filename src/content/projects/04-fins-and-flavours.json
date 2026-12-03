@@ -1,0 +1,25 @@
+{
+  "slug": "fins-and-flavours",
+  "index": 4,
+  "title": "FINS & FLAVOURS",
+  "titleMixedCase": "Fins & Flavours",
+  "year": 2026,
+  "completed": "Jan. 2026",
+  "type": "E-commerce & Cold Chain",
+  "role": "Frontend development",
+  "client": "Fins & Flavours",
+  "description": "A cold-chain seafood and fresh meats e-commerce platform featuring pincode-based browsing, 1-tap Buy Again reorders, loyalty coins, stacked coupon checkout, and referral rewards.",
+  "color": "#0A3B7A",
+  "textColor": "#F6EBD0",
+  "cover": "/images/projects/fins-and-flavours/cover.webp",
+  "images": [
+    "/images/projects/fins-and-flavours/cover.webp",
+    "/images/projects/fins-and-flavours/01.webp",
+    "/images/projects/fins-and-flavours/02.webp",
+    "/images/projects/fins-and-flavours/03.webp",
+    "/images/projects/fins-and-flavours/04.webp",
+    "/images/projects/fins-and-flavours/05.webp",
+    "/images/projects/fins-and-flavours/06.webp"
+  ],
+  "url": ""
+}
