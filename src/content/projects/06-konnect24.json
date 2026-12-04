@@ -1,0 +1,23 @@
+{
+  "slug": "konnect24",
+  "index": 6,
+  "title": "KONNECT24",
+  "titleMixedCase": "Konnect24",
+  "year": 2026,
+  "completed": "Mar. 2026",
+  "type": "SaaS Vendor Dashboard",
+  "role": "Frontend development",
+  "client": "Konnect24",
+  "description": "A B2B vendor portal and business management dashboard where service providers track KPIs, manage active listings with live toggles and moderation filters, switch subscription tiers, and review billing history.",
+  "color": "#C95B0C",
+  "textColor": "#F6EBD0",
+  "cover": "/images/projects/konnect24/cover.webp",
+  "images": [
+    "/images/projects/konnect24/cover.webp",
+    "/images/projects/konnect24/01.webp",
+    "/images/projects/konnect24/02.webp",
+    "/images/projects/konnect24/03.webp",
+    "/images/projects/konnect24/04.webp"
+  ],
+  "url": ""
+}
