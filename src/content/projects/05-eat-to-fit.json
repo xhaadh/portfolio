@@ -1,0 +1,21 @@
+{
+  "slug": "eat-to-fit",
+  "index": 5,
+  "title": "EAT TO FIT",
+  "titleMixedCase": "Eat To Fit",
+  "year": 2026,
+  "completed": "Feb. 2026",
+  "type": "Food & Meal Plan Storefront",
+  "role": "Frontend development",
+  "client": "Eat To Fit",
+  "description": "A bilingual (English & Arabic) healthy meal plan and e-commerce storefront featuring customizable burger, salad bowl, and pasta builds with key ingredient breakdowns, E-Gift cards, and subscription ordering.",
+  "color": "#2B5B3F",
+  "textColor": "#F6EBD0",
+  "cover": "/images/projects/eat-to-fit/cover.webp",
+  "images": [
+    "/images/projects/eat-to-fit/cover.webp",
+    "/images/projects/eat-to-fit/01.webp",
+    "/images/projects/eat-to-fit/02.webp"
+  ],
+  "url": ""
+}
