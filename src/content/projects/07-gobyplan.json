@@ -1,0 +1,24 @@
+{
+  "slug": "gobyplan",
+  "index": 7,
+  "title": "GO BY PLAN",
+  "titleMixedCase": "Go By Plan",
+  "year": 2026,
+  "completed": "Apr. 2026",
+  "type": "Activity & Adventure Booking",
+  "role": "Frontend development",
+  "client": "Go By Plan",
+  "description": "An activity and adventure booking platform for discovering hyperlocal experiences across Kerala, with category filtering, hourly slot booking, KATPS venue verification, photo reviews, and QR e-tickets.",
+  "color": "#D94625",
+  "textColor": "#F6EBD0",
+  "cover": "/images/projects/gobyplan/cover.webp",
+  "images": [
+    "/images/projects/gobyplan/cover.webp",
+    "/images/projects/gobyplan/01.webp",
+    "/images/projects/gobyplan/02.webp",
+    "/images/projects/gobyplan/03.webp",
+    "/images/projects/gobyplan/04.webp",
+    "/images/projects/gobyplan/05.webp"
+  ],
+  "url": ""
+}
