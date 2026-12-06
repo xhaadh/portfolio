@@ -1,85 +1,98 @@
-# WebGL portfolio — Astro 5 + Tailwind v4 + OGL
+# Shadhad Shereef — Interactive WebGL Portfolio
 
-Motion-first, single-page-feel developer portfolio. The home page is a WebGL strip of image slices.
-Clicking a slice opens a coloured preview, and from there you can open the project page. The canvas
-and the animation loop stay alive across page changes.
+Motion-first developer portfolio for **Shadhad Shereef** ([shadhadshereef.in](https://shadhadshereef.in)), built with **Astro 5**, **Tailwind CSS v4**, **TypeScript**, and **OGL (WebGL)**.
 
-## Quick start
+The home page presents projects as an interactive WebGL strip of image slices with bulge and velocity skew shaders. Selecting a slice transitions smoothly into a themed preview card and expands seamlessly into the project case study while keeping the WebGL canvas and animation loop alive across navigation.
+
+---
+
+## Featured Projects
+
+| # | Project | Category | Year | Slides |
+| --- | --- | --- | --- | --- |
+| 01 | **Ealzo** (`ealzo`) | Healthcare Platform | 2025 | 7 |
+| 02 | **OrthoBOT_X** (`orthobotx`) | E-commerce & MedTech | 2025 | 5 |
+| 03 | **Know My Build** (`know-my-build`) | Estimating Platform | 2025 | 6 |
+| 04 | **Fins & Flavours** (`fins-and-flavours`) | E-commerce & Cold Chain | 2026 | 7 |
+| 05 | **Eat To Fit** (`eat-to-fit`) | Food & Meal Plan Storefront | 2026 | 3 |
+| 06 | **Konnect24** (`konnect24`) | SaaS Vendor Dashboard | 2026 | 5 |
+| 07 | **Go By Plan** (`gobyplan`) | Activity & Adventure Booking | 2026 | 6 |
+| 08 | **Voyaj** (`voyaj`) | Travel & Visa Platform | 2026 | 8 |
+| 09 | **XFitness** (`xfitness`) | E-Commerce Storefront | 2025 | 5 |
+| 10 | **Zakir Real Estate** (`zakir-real-estate`) | Real Estate Portal | 2025 | 5 |
+| 11 | **TIEBISS NFC** (`tiebiss-nfc`) | SaaS & NFC Product | 2025 | 4 |
+| 12 | **Prime MLM** (`prime-mlm`) | Enterprise Application | 2025 | 1 *(blank black cover)* |
+
+---
+
+## Quick Start
 
 ```bash
 npm install
-npm run fetch:images   # downloads the placeholder images (already done once) + builds thumbnails
-npm run dev            # http://localhost:4321
-npm test               # vitest: math, easing, layout
-npm run build          # astro check + static build to dist/
-npm run preview
-npm run verify         # (with preview running) screenshots of every state -> ./screenshots
+npm run dev            # Start local dev server (http://localhost:4321)
+npm test               # Run Vitest unit tests (math, easing, GL layout)
+npm run build          # Run astro check + production static build to dist/
+npm run build:fast     # Build without typecheck
+npm run preview        # Preview production build
+npm run verify         # Capture state screenshots via Playwright -> ./screenshots
 ```
 
-## Editing content
+---
+
+## Tech Stack
+
+- **Framework:** Astro `5.18` with `<ClientRouter />` persistent transitions
+- **3D / Shaders:** `ogl` (`1.0.11`) custom WebGL plane slices with GLSL vertex bulge/skew and fragment grey → color → duotone shaders
+- **Styling & Typography:** Tailwind CSS v4 (`@tailwindcss/vite`), self-hosted `@fontsource-variable/league-gothic` & `@fontsource-variable/inter-tight`
+- **Media Pipeline:** `sharp` & Playwright showcase rendering (`1600×1000` WebP full-res slides + `160×100` WebP thumbnails)
+- **Testing & Verification:** Vitest (`vitest run`) and Playwright verification script
+
+---
+
+## Editing Content
 
 | What | Where |
 | --- | --- |
-| Name, tagline, availability, socials, clients, awards, about heading | `src/data/site.ts` |
-| Projects (title, colours, meta, images) | `src/content/projects/*.json` |
-| Images | `public/images/projects/<slug>/cover.webp, 01.webp …` |
+| Profile, bio, tagline, socials, CV, experience, skills, education, clients | `src/data/site.ts` |
+| Project entries (metadata, hex palette, cover & image list) | `src/content/projects/*.json` |
+| Content collection Zod validation schema | `src/content.config.ts` |
+| Showcase WebP images & thumbnails | `public/images/projects/<slug>/` |
+| Motion durations, easings, sizes, ruler geometry | `src/scripts/config.ts` |
+| Theme tokens, fonts & responsive layout rules | `src/styles/global.css` |
 
-To use your own images, replace the files and **keep the same filenames**, then run
-`npm run fetch:images` again. It skips files that already exist and rebuilds the thumbnails.
-`cover` must also be the first entry of `images`. It is the WebGL texture and the first image on the
-project page, so the hand-off between the two is seamless.
+### Project Asset Rules
 
-## Tuning the feel
+- Every project JSON validates against `src/content.config.ts` (`color` and `textColor` must be 6-digit `#RRGGBB` hex values).
+- `cover` must match the first item in `images` so the WebGL preview plane hands off cleanly to the DOM `<img>` on `/[slug]`.
+- Showcase slides use `1600×1000` (`16:10`) WebP images in `public/images/projects/<slug>/` alongside `160×100` WebP thumbnails in `public/images/projects/<slug>/thumbs/`.
+- Single-image projects (such as `12-prime-mlm.json`) automatically omit the side thumbnail switcher on the detail view.
 
-All durations, easings, sizes, damping factors, bulge/skew strength, ruler geometry and so on live in
-**`src/scripts/config.ts`**. Layout sizes there are also written into CSS custom properties
-(`--prev-w`, `--proj-w`, …), so the DOM and WebGL always agree. Colours and fonts are tokens at the
-top of `src/styles/global.css`. To swap the display font, change `--font-display`.
+---
 
-## How it works
+## Architecture Overview
 
+```text
+src/
+  content/projects/    JSON definitions for projects 01–12
+  data/site.ts         Portfolio owner info, experience, skills, and links
+  layouts/Base.astro   Shared shell, persistent canvas/chrome, client state hydration
+  pages/
+    index.astro        WebGL horizontal slice strip & project preview view
+    about.astro        Bio, experience timeline, grouped skills & education
+    [slug].astro       Project showcase view with vertical wipe transitions
+  scripts/
+    app.ts             Boot sequence, single RAF loop, View Transition lifecycle
+    config.ts          Tunable layout & animation constants synced to CSS variables
+    motion/            raf loop, damping helpers, easing curves, tween engine
+    gl/                OGL renderer, camera/rect layout math, slice meshes, GLSL shaders
+    input/wheel.ts     Normalized wheel, touch swipe, and mouse drag input
+    pages/             Page-specific reveal, thumbnail, and scramble controllers
+    ui/                Text splitting, line/char reveals, corner links, ruler, loader
 ```
-src/scripts/
-  app.ts               boots once; RAF state, input, page state machine, View Transition hooks
-  config.ts            every tunable value
-  motion/              raf (single loop, pauses when the tab is hidden), math (damp…), ease, tween
-  gl/renderer.ts       OGL renderer; the camera is placed so 1 world unit = 1 CSS px
-  gl/layout.ts         pure rect maths: gallery / preview / project layouts (unit tested)
-  gl/slices.ts         one plane per project; blends the three layouts every frame
-  gl/shaders/          bulge + velocity skew (vert), grey → colour → duotone (frag)
-  input/wheel.ts       normalised wheel + touch + mouse drag → scroll delta, taps
-  pages/               home (split title, explore), project (wipe, thumbs), about (scramble)
-  ui/                  splitText, reveal, ruler, loader, scramble, corners
-```
 
-- **State machine:** `gallery ⇄ preview → project` (and back), plus `any ⇄ about`. Every transition
-  is a 0..1 value being tweened (`preview`, `project`, `alpha`, `kf`). `gl/slices.ts` turns those
-  values into plane rects.
-- **Navigation:** Astro `<ClientRouter />`. `astro:before-preparation` runs the exit animation in
-  parallel with the fetch. `astro:after-swap` restores the theme colours (Astro replaces `<html>`
-  attributes on every swap), prepares the new page and starts its intro. `#gl`, the loader, the
-  ruler, the logo and any corner that doesn't change are kept with `transition:persist`.
-- **Preview → project hand-off:** the selected plane morphs to the project image rect. After the swap
-  it lines up with the real `<img>`. The image is then revealed underneath the canvas, and the plane
-  fades out on the next frame. Going back does the reverse. If you had switched to another image,
-  it first wipes back to the cover.
-- **Debugging:** `window.__portfolio()` returns a snapshot of the scene state and the measured FPS.
+### Notable Implementation Details
 
-## Notes and deliberate deviations from the brief
-
-- **Astro 5.18** was used, as specified (Astro 7 is current).
-- **Sizes follow the reference screenshots** where they disagree with the brief. The strip starts at
-  48% of the width (brief: ~40%), and the preview image is 48vw × 50vh (brief: 40vh). Both are in
-  `config.ts`.
-- **Font:** League Gothic (variable, self-hosted via Fontsource) for the logo and titles, chosen to
-  match the very condensed face in the reference. Long titles are still shrunk to fit.
-- **Pagination colour** is the accent `#CC9933`. It falls back to the text colour when the project
-  colour is too close to the accent (for example, the gold project).
-- **Neighbour tint** is a real duotone (shadows darker, highlights lighter than the page colour)
-  rather than a multiply, because a multiply can't produce the lighter highlights seen in the
-  reference.
-- **Mobile (< 768px):** the strip stays horizontal with wider slices (18vw). Vertical *or* horizontal
-  swipes scroll it. Project and about pages scroll natively, and the thumbnails become a row.
-- **Reduced motion:** turns off the bulge, skew, parallax and intro offsets, and text uses opacity
-  fades. The plane morphs between layouts are kept, because they show where the image went.
-- **No WebGL:** the hidden project list is shown as plain links.
+- **State Machine:** Tweens normalized progress values between `gallery ⇄ preview → project` and `any ⇄ about` while keeping the WebGL canvas mounted via `transition:persist`.
+- **Responsive Mobile (`< 768px`):** Keeps horizontal slice scrolling with touch vertical/horizontal swipe support and flows project thumbnails horizontally.
+- **Accessibility & Fallback:** Respects `prefers-reduced-motion` (disabling bulge, skew, and offsets in favor of smooth opacity fades) and exposes plain accessible project links when WebGL is unavailable.
+- **Scene Debug Helper:** Run `window.__portfolio()` in browser DevTools for live scene state and FPS diagnostics.
