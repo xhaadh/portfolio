@@ -48,24 +48,26 @@ function thumbOf(src: string) {
       <div class="proj__wipe" aria-hidden="true"></div>
     </div>
 
-    <ul class="proj__thumbs" aria-label="Images">
-      {
-        project.images.map((src, i) => (
-          <li>
-            <button
-              class:list={['pthumb', { 'is-active': i === 0 }]}
-              type="button"
-              aria-label={`Show image ${i + 1} of ${project.images.length}`}
-              aria-current={i === 0 ? 'true' : 'false'}
-            >
-              <span class="pthumb__in">
-                <img src={thumbOf(src)} alt="" width="160" height="100" loading="lazy" decoding="async" />
-              </span>
-            </button>
-          </li>
-        ))
-      }
-    </ul>
+    {
+      project.images.length > 1 && (
+        <ul class="proj__thumbs" aria-label="Images">
+          {project.images.map((src, i) => (
+            <li>
+              <button
+                class:list={['pthumb', { 'is-active': i === 0 }]}
+                type="button"
+                aria-label={`Show image ${i + 1} of ${project.images.length}`}
+                aria-current={i === 0 ? 'true' : 'false'}
+              >
+                <span class="pthumb__in">
+                  <img src={thumbOf(src)} alt="" width="160" height="100" loading="lazy" decoding="async" />
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )
+    }
 
     <div class="proj__info">
       <dl class="proj__meta">

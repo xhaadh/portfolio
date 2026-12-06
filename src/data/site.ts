@@ -28,7 +28,7 @@ export interface EducationItem {
 export const site = {
   name: 'SHADHAD SHEREEF',
   /** Wordmark in the top-left corner (condensed display font). */
-  logo: 'SHADHAD',
+  logo: 'SHADHAD SHEREEF',
   tagline: 'Software Developer',
   description:
     'Shadhad Shereef is a Software Developer based in Calicut, India, specializing in React, Next.js, TypeScript, and modern web applications with rich interactive experiences.',
@@ -87,7 +87,7 @@ export const site = {
   ] satisfies SkillCategory[],
   education: {
     degree: 'B.Sc Computer Science',
-    institution: 'Amal College of Advanced Studies, Nilambur',
+    institution: 'Calicut University',
     period: '2021 – 2024',
   } satisfies EducationItem,
   clients: [

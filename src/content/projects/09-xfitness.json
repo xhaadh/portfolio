@@ -1,0 +1,23 @@
+{
+  "slug": "xfitness",
+  "index": 9,
+  "title": "XFITNESS",
+  "titleMixedCase": "XFitness",
+  "year": 2025,
+  "completed": "Nov. 2025",
+  "type": "E-Commerce Storefront",
+  "role": "UI/UX Design & Storefront",
+  "client": "XFitness UAE",
+  "description": "High-performance fitness equipment e-commerce platform for UAE commercial gyms and home studios, featuring rich category merchandising, range filtering, BNPL product pages, and post-purchase order tracking.",
+  "color": "#3A151B",
+  "textColor": "#F6EBD0",
+  "cover": "/images/projects/xfitness/cover.webp",
+  "images": [
+    "/images/projects/xfitness/cover.webp",
+    "/images/projects/xfitness/01.webp",
+    "/images/projects/xfitness/02.webp",
+    "/images/projects/xfitness/03.webp",
+    "/images/projects/xfitness/04.webp"
+  ],
+  "url": ""
+}

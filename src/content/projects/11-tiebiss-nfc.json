@@ -1,0 +1,22 @@
+{
+  "slug": "tiebiss-nfc",
+  "index": 11,
+  "title": "TIEBISS NFC",
+  "titleMixedCase": "TIEBISS NFC",
+  "year": 2025,
+  "completed": "Aug. 2025",
+  "type": "SaaS & NFC Product",
+  "role": "UI/UX Design & Frontend",
+  "client": "TIEBISS Technologies",
+  "description": "Smart NFC digital business card platform and web storefront enabling one-tap contact sharing, QR backup profiles, custom brand card ordering, and team analytics.",
+  "color": "#C4141A",
+  "textColor": "#F6EBD0",
+  "cover": "/images/projects/tiebiss-nfc/cover.webp",
+  "images": [
+    "/images/projects/tiebiss-nfc/cover.webp",
+    "/images/projects/tiebiss-nfc/01.webp",
+    "/images/projects/tiebiss-nfc/02.webp",
+    "/images/projects/tiebiss-nfc/03.webp"
+  ],
+  "url": ""
+}

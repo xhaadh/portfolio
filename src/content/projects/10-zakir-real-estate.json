@@ -1,0 +1,23 @@
+{
+  "slug": "zakir-real-estate",
+  "index": 10,
+  "title": "ZAKIR REAL ESTATE",
+  "titleMixedCase": "Zakir Real Estate",
+  "year": 2025,
+  "completed": "Sep. 2025",
+  "type": "Real Estate Portal",
+  "role": "UI/UX Design & Frontend",
+  "client": "Zakir Real Estate UAE",
+  "description": "Residential leasing, property sales, and landlord management platform for Abu Dhabi and the UAE, combining emerald architectural branding with fast multi-criteria property search.",
+  "color": "#097D5D",
+  "textColor": "#F6EBD0",
+  "cover": "/images/projects/zakir-real-estate/cover.webp",
+  "images": [
+    "/images/projects/zakir-real-estate/cover.webp",
+    "/images/projects/zakir-real-estate/01.webp",
+    "/images/projects/zakir-real-estate/02.webp",
+    "/images/projects/zakir-real-estate/03.webp",
+    "/images/projects/zakir-real-estate/04.webp"
+  ],
+  "url": ""
+}

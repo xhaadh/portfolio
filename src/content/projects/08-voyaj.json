@@ -1,0 +1,26 @@
+{
+  "slug": "voyaj",
+  "index": 8,
+  "title": "VOYAJ",
+  "titleMixedCase": "Voyaj",
+  "year": 2026,
+  "completed": "Mar. 2026",
+  "type": "Travel & Visa Platform",
+  "role": "Product design & Frontend",
+  "client": "Voyaj Travel",
+  "description": "End-to-end travel planning and visa management platform uniting trip itineraries, flight and hotel search, global destination eSIM plans, and live visa application tracking.",
+  "color": "#1170C4",
+  "textColor": "#F6EBD0",
+  "cover": "/images/projects/voyaj/cover.webp",
+  "images": [
+    "/images/projects/voyaj/cover.webp",
+    "/images/projects/voyaj/01.webp",
+    "/images/projects/voyaj/02.webp",
+    "/images/projects/voyaj/03.webp",
+    "/images/projects/voyaj/04.webp",
+    "/images/projects/voyaj/05.webp",
+    "/images/projects/voyaj/06.webp",
+    "/images/projects/voyaj/07.webp"
+  ],
+  "url": ""
+}

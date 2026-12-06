@@ -11,15 +11,9 @@
   "description": "Enterprise multi-level management and analytics application built with React, PHP, and CodeIgniter, handling complex compensation plans, member genealogies, and financial payouts.",
   "color": "#C9A227",
   "textColor": "#F6EBD0",
-  "cover": "/images/projects/lumen/cover.webp",
+  "cover": "/images/projects/prime-mlm/cover.webp",
   "images": [
-    "/images/projects/lumen/cover.webp",
-    "/images/projects/lumen/01.webp",
-    "/images/projects/lumen/02.webp",
-    "/images/projects/lumen/03.webp",
-    "/images/projects/lumen/04.webp",
-    "/images/projects/lumen/05.webp",
-    "/images/projects/lumen/06.webp"
+    "/images/projects/prime-mlm/cover.webp"
   ],
   "url": ""
 }
